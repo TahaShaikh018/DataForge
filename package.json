@@ -1,0 +1,17 @@
+{
+  "name": "dataforge-app",
+  "version": "0.6.0",
+  "private": true,
+  "description": "DataForge Automated Data Preparation & Intelligence Engine",
+  "scripts": {
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"cyan,blue\" \"python -m uvicorn backend.main:app --reload --port 8000\" \"npm --prefix frontend run dev\"",
+    "start": "concurrently -n \"BACKEND,FRONTEND\" -c \"cyan,blue\" \"python -m uvicorn backend.main:app --reload --port 8000\" \"npm --prefix frontend run dev\"",
+    "backend": "python -m uvicorn backend.main:app --reload --port 8000",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend run test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
